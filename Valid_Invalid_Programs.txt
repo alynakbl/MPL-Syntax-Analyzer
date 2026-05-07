@@ -1,0 +1,96 @@
+=====================================================
+✅ GECERLI PROGRAM 1: (Temel İsterler ve Karmaşık İşlemler)
+=====================================================
+begin
+    int: a, b, c;
+    float: sonuc;
+    
+    a = 10;
+    b = 5;
+    
+    c = a + b * 2;
+    sonuc = (a + b) / 3.5;
+
+    IF (c > 15 & b > 0) THEN
+        a = a + 1;
+    ELSE IF (c > 0 | a > 50) THEN
+        a = a - 1;
+    END IF
+end
+
+
+=====================================================
+✅ GECERLI PROGRAM 2: (İç İçe IF - Nested IF Gösterisi)
+=====================================================
+begin
+    char: harf, harfiki;
+    int: sayac;
+
+    sayac = 10;
+
+    IF (sayac > 0) THEN
+        IF (sayac > 5) THEN
+            sayac = sayac + 1;
+        END IF
+    END IF
+end
+
+
+=====================================================
+❌ GECERSIZ PROGRAM 1: (Sıralama Hatası)
+Açıklama: Kurallarımıza göre tanımlamalar (int) atamalardan önce yapılmalıdır.
+=====================================================
+begin
+    int: x;
+    x = 5;
+    int: y; 
+end
+
+
+=====================================================
+❌ GECERSIZ PROGRAM 2: (Noktalı Virgül ve İki Nokta Eksikliği)
+Açıklama: float'tan sonra ':' yok, y'den sonra ';' yok.
+=====================================================
+begin
+    float a, b; 
+    int: x, y
+end
+
+
+=====================================================
+❌ GECERSIZ PROGRAM 3: (THEN Anahtar Kelimesi Eksik)
+Açıklama: IF parantezi kapandıktan sonra THEN yazılmamış.
+=====================================================
+begin
+    int: x;
+    x = 10;
+    
+    IF (x > 5) 
+        x = x * 2; 
+    END IF
+end
+
+
+=====================================================
+❌ GECERSIZ PROGRAM 4: (Float Lexer Hatası)
+Açıklama: FLOAT_VAL kuralına göre noktadan sonra sayı gelmesi zorunludur.
+=====================================================
+begin
+    float: pi;
+    pi = 3.; 
+end
+
+
+=====================================================
+❌ GECERSIZ PROGRAM 5: (Tanımsız Operatör Hatası)
+Açıklama: Çift eşittir (==) Lexer sözlüğümüzde yoktur.
+=====================================================
+begin
+    int: x, y;
+    x = 5;
+    y = 10;
+    
+    IF (x == y) THEN
+        x = 0;
+    END IF
+end
